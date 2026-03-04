@@ -1,0 +1,26 @@
+<?php
+// ===============================
+// KONFIGURASI DATABASE
+// ===============================
+$host = "localhost";
+$user = "root";
+$pass = "";
+$db   = "portal_diskominfo";
+
+$conn = mysqli_connect($host, $user, $pass, $db);
+
+if (!$conn) {
+    die("Koneksi database gagal: " . mysqli_connect_error());
+}
+
+// ===============================
+// SET TIMEZONE
+// ===============================
+date_default_timezone_set("Asia/Jakarta");
+
+// ===============================
+// START SESSION (AMAN)
+// ===============================
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
